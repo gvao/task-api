@@ -1,0 +1,26 @@
+{
+  "name": "task-api",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node --experimental-strip-types src/bootstrap.ts",
+    "test": "vitest --run",
+    "test:debug": "vitest",
+    "migrate": "node --experimental-strip-types src/infra/database/migrations/migrate.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.29.3",
+  "dependencies": {
+    "dotenv": "^17.3.1",
+    "express": "^5.2.1",
+    "pg-promise": "^12.6.1",
+    "vitest": "^4.0.18"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6"
+  }
+}

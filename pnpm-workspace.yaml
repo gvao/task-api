@@ -1,0 +1,4 @@
+onlyBuiltDependencies:
+  - esbuild
+  - png-img
+  - wd
