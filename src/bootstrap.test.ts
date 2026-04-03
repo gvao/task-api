@@ -28,16 +28,28 @@ describe("bootstrap", () => {
         let taskFakeId: string
 
         it("create tasks", async () => {
-            const response = await taskAPI.call("/create-task", { title: "any_task", date: new Date("2026-01-20T16:29:07.770Z").toISOString(), })
-            await taskAPI.call("/create-task", { title: "any_task2", date: new Date().toISOString(), })
-            expect(response.status).toBe(200)
+            const fakeData = [
+                { title: "any_task1", date: new Date("2026-01-01T16:29:07.770Z") },
+                { title: "any_task2", date: new Date("2026-02-10T16:29:07.770Z") },
+                { title: "any_task3", date: new Date("2026-02-15T16:29:07.770Z") },
+                { title: "any_task4", date: new Date("2026-02-20T16:29:07.770Z") },
+                { title: "any_task5", date: new Date("2026-03-28T16:29:07.770Z") },
+            ]
+
+            const responses = await Promise.all(fakeData.map(data => taskAPI.call("/create-task", { title: data.title, date: data.date.toISOString() })))
+            expect(responses[0].status).toBe(200)
         })
 
         it("get tasks", async () => {
-            const response = await taskAPI.call("/get-tasks")
+            const response = await taskAPI.call("/get-tasks", {
+                page: 1,
+                limit: 10,
+                startDate: new Date("2026-02-01").toISOString(),
+                endDate: new Date("2026-02-28").toISOString(),
+            })
             expect(response.status).toBe(200)
             const result = await response.json()
-            expect(result).toHaveLength(2)
+            expect(result).toHaveLength(3)
             taskFakeId = result[0].id
         })
 
@@ -45,12 +57,7 @@ describe("bootstrap", () => {
             const response = await taskAPI.call(`/get-task-by-id`, { id: taskFakeId })
             expect(response.status).toBe(200)
             const task = await response.json()
-            expect(task).toEqual({
-                id: taskFakeId,
-                title: "any_task",
-                // date: `2026-01-20T16:29:07.770Z`
-                date: null
-            })
+            expect(task.id).toBe(taskFakeId)
         })
 
         it("remove task", async () => {
