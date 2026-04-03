@@ -4,10 +4,17 @@ export type Task = {
     date: Date,
 }
 
-export type TaskCreateDTO = & Pick<Task, "title"> & { dateISOString: string }
+export type TaskCreateDTO = & Pick<Task, "title"> & { date: string }
 
-export const createTask = ({ title, dateISOString }: TaskCreateDTO): Task => ({
-    id: crypto.randomUUID(),
-    title,
-    date: new Date(dateISOString),
-})
+const validDate = (date: Date) => !isNaN(date.getTime())
+
+export const createTask = ({ title, date }: TaskCreateDTO): Task => {
+
+    if (!validDate(new Date(date))) throw new Error("Invalid date")
+
+    return {
+        id: crypto.randomUUID(),
+        title,
+        date: new Date(date),
+    }
+}

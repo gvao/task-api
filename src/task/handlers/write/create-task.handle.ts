@@ -6,8 +6,8 @@ import { CommandHandler } from "../../../shared/commandBus"
 export const MakeCreateTaskHandler = (
     TaskRepository: Repository<Task>,
     eventBus: EventBus,
-): CommandHandler => async ({ title, dateISOString }: TaskCreateDTO) => {
-    const task = createTask({ title, dateISOString })
+): CommandHandler => async ({ title, date, ...rest }: TaskCreateDTO) => {
+    const task = createTask({ title, date })
     TaskRepository.save(task)
         .catch(error => { throw new Error(error) })
         .finally(() => {
