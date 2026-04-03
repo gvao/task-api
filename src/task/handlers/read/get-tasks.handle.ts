@@ -6,8 +6,8 @@ type GetTasks = CommandHandler
 
 export const MakeGetTasks = (
     taskRepository: { get: GetRepository<Task>, getById: GetByIdRepository<Task> }
-): GetTasks => async (query = {}) => {
-    const tasks = await taskRepository.get()
+): GetTasks => async ({ page= 1, limit = 10, startDate, endDate}) => {
+    const tasks = await taskRepository.get({ page, limit, startDate, endDate })
     return tasks
 }
 
