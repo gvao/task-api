@@ -1,11 +1,10 @@
-import Express from "express"
 import { createServer } from "./shared/infra/server"
 import { CreateCommandBus, } from "./shared/commandBus"
 import { createEventBus } from "./shared/event-bus"
 import { createTaskRouter } from "./task/infra/make-task.router"
-import { createRepositoryInMemory } from "./task/repositories/taskRepositoryInMemory"
 import { cadasterTaskCommandHandlers } from "./task/handlers/cadasterCommandHandlers"
 import { cadasterTaskEventListeners } from "./task/events/cadaster-task-event-listeners"
+import { createRepositoryInMemory } from "./task/infra/repositories/taskRepositoryInMemory"
 
 export function bootstrap() {
     let _server: any
@@ -15,7 +14,7 @@ export function bootstrap() {
     const eventBus = createEventBus()
     const taskRepository = createRepositoryInMemory()
 
-    // cadasterTaskEventListeners(eventBus)
+    cadasterTaskEventListeners(eventBus)
     cadasterTaskCommandHandlers(commandBus, eventBus, taskRepository)
 
     server.use("/tasks", createTaskRouter(commandBus))
